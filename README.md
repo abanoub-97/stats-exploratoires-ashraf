@@ -1,38 +1,26 @@
-<!--
-MODE D'EMPLOI DU MODÈLE : supprimez ce bloc quand votre README est rempli.
+# Le test de Bechdel au cinéma : recettes et évolution par décennie
 
-1. Sur la page GitHub du modèle, cliquez sur « Use this template » puis « Create a new repository ».
-   Nom : stats-exploratoires-nom1-nom2 (vos deux noms de famille ; un seul si vous êtes seul).
-   Visibilité : Public. Une seule personne de l'équipe crée le dépôt.
-2. En équipe : Settings > Collaborators > Add people, et invitez votre binôme. Chacun fait des commits.
-3. Envoyez le lien du dépôt par le formulaire du cours, avec vos noms, votre jeu et vos questions.
-4. Récupérez le dépôt sur votre ordinateur (git clone, GitHub Desktop, ou « Code > Download ZIP »),
-   installez les bibliothèques (pip install -r requirements.txt) et ouvrez notebooks/analyse.ipynb.
-   Sur Google Colab : ouvrez le notebook depuis GitHub, puis exécutez dans une première cellule
-   !git clone <lien de votre dépôt> et %cd <nom du dépôt>/notebooks ; supprimez cette cellule à la fin.
-5. Un commit à la fin de chaque partie. Remplissez ce README à la fin du jour 2.
-   Les figures à montrer ici s'enregistrent dans figures/ avec sauver_figure(fig, "nom") dans le notebook.
--->
+Équipe : Abanoub Ashraf · Statistiques exploratoires · 17 décembre 2026
 
-# Titre de votre projet
-
-**Équipe :** Prénom Nom, Prénom Nom · Statistiques exploratoires · *date*
-
-**Jeu de données :** *nom du jeu* ([fiche](catalogue/nom_du_jeu/FICHE.md))
+Jeu de données : bechdel ([fiche](catalogue/bechdel/FICHE.md))
 
 ## Question
 
-*En deux ou trois phrases : ce que vous avez voulu savoir, et vos questions de départ.*
+Je veux savoir si les films qui réussissent le test de Bechdel rapportent autant d'argent que les autres. Je veux aussi voir comment la part de films qui réussissent le test change selon les décennies.
+
+Questions de départ :
+1. Les recettes mondiales sont-elles différentes entre les films qui réussissent le test et ceux qui échouent ?
+2. Comment la part de films qui réussissent le test change-t-elle par décennie ?
 
 ## Jeu de données
 
-*Une ou deux phrases : source, licence, ce que représente une ligne, combien de lignes vous avez gardées après la préparation.*
+Les données viennent de FiveThirtyEight (licence CC BY 4.0). Une ligne est un film sorti entre 1970 et 2013. Le fichier a 1 794 films. J'en garde 1 783 après avoir enlevé les lignes avec des valeurs manquantes.
 
 ## Reproduire l'analyse
 
 ```bash
-git clone https://github.com/<pseudo>/stats-exploratoires-nom1-nom2.git
-cd stats-exploratoires-nom1-nom2
+git clone https://github.com/abanoub-97/stats-exploratoires-ashraf.git
+cd stats-exploratoires-ashraf
 pip install -r requirements.txt
 jupyter lab notebooks/analyse.ipynb
 ```
@@ -41,30 +29,32 @@ Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
 
 ## Résultats clés
 
-*3 résultats, chacun avec son chiffre. Une figure, suivie d'une phrase de lecture.*
+1. Les films qui réussissent le test rapportent un peu moins. La médiane des recettes mondiales est de 80,9 M USD contre 109,9 M USD (en dollars de 2013). La différence est petite (test de Mann-Whitney, p < 0,001).
+2. La part de films qui réussissent le test augmente avec le temps : 26,4 % dans les années 1970, 48,6 % dans les années 2000 et 44,8 % dans les années 2010.
+3. Le budget compte aussi. Les films avec un gros budget réussissent moins le test (33,2 % contre 51,7 % pour les petits budgets). Le budget et les recettes sont liés (corrélation de Spearman : 0,699).
 
-1. 
-2. 
-3. 
+![Recettes mondiales selon la réussite au test](figures/recettes_selon_test.png)
 
-![Titre de la figure](figures/nom_de_la_figure.png)
+*Lecture : la boîte des films qui réussissent le test est plus basse, mais les deux boîtes se chevauchent beaucoup.*
 
-*Lecture de la figure.*
+![Part de films qui réussissent le test par décennie](figures/reussite_par_decennie.png)
+
+*Lecture : la part de films qui réussissent le test monte surtout entre les années 1980 et 1990, puis reste proche de la moitié.*
 
 ## Limites
 
-- 
-- 
+- Les données viennent de notes d'internautes sur BechdelTest.com, avec beaucoup plus de films récents. Les résultats ne valent donc pas pour tous les films de 1970 à 2013.
+- On ne peut pas parler de cause. Je n'ai pas regardé d'autres variables, comme le genre du film. Le test de Bechdel est aussi très simple : il ne mesure pas la qualité des rôles des femmes.
 
 ## Répartition du travail
 
-*En équipe : qui a fait quoi (parties du notebook, README, relecture). Chacun doit pouvoir expliquer tout le notebook.*
+J'ai fait ce projet seul.
 
 ## Usage de l'IA
 
-*Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
+J'ai utilisé l'IA Claude pour m'aider à écrire et à comprendre le code.
 
 ## Sources
 
-- Données : *la citation donnée en bas de la fiche du jeu*
-- Code repris d'un site ou d'un tutoriel : *lien, et partie du notebook concernée*
+- Données : FiveThirtyEight. *The Dollar-And-Cents Case Against Hollywood's Exclusion of Women*, données `bechdel/movies.csv`. https://github.com/fivethirtyeight/data. Licence CC BY 4.0.
+- Code repris d'un site ou d'un tutoriel : je me suis aidé des exemples des slides du cours du professeur.
